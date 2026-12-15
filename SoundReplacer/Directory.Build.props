@@ -1,19 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!-- This file contains project properties used by the build. -->
 <Project>
 
   <PropertyGroup>
-    <BSMTProjectType>BSIPA</BSMTProjectType>
-    <GenerateManifest>true</GenerateManifest>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)' != 'Release'">
-    <DisableZipRelease>true</DisableZipRelease>
-  </PropertyGroup>
-
-  <PropertyGroup>
     <PluginId>SoundReplacer</PluginId>
-    <PluginName>SoundReplacer</PluginName>
+    <Title>SoundReplacer</Title>
     <Authors>Otiosum</Authors>
     <Version>2.0.1</Version>
     <GameVersion>1.37.4</GameVersion>
