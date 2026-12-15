@@ -6,13 +6,13 @@
     <Title>SoundReplacer</Title>
     <Authors>Otiosum</Authors>
     <Version>2.0.1</Version>
-    <GameVersion>1.37.4</GameVersion>
+    <GameVersion>1.38.0</GameVersion>
     <Description>Easily replace in-game sounds.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <DependsOn Include="BSIPA" Version="^4.3.0" />
-    <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.7.5" />
+    <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.12.1" />
     <DependsOn Include="SiraUtil" Version="^3.0.0" />
   </ItemGroup>
 
