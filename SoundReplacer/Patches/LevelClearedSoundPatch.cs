@@ -58,14 +58,14 @@ namespace SoundReplacer.Patches
                             SoundLoader.DefaultSoundID => _originalLevelClearedSound,
                             _ => _levelClearedSound = _soundLoader.Load(_levelClearedSound, SoundType.LevelCleared)
                         };
-                        _songPreviewPlayer.CrossfadeTo(_resultsViewController._levelClearedAudioClip, -4f, 0f, _resultsViewController._levelClearedAudioClip.length, null);
+                        _songPreviewPlayer.CrossfadeTo(_resultsViewController._levelClearedAudioClip, AudioManager.kDefaultMusicVolume, 0f, _resultsViewController._levelClearedAudioClip.length, null);
                     }
                 }
                 else if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResults.LevelEndStateType.Failed
                     && _config.LevelFailedSound != SoundLoader.DefaultSoundID && _config.LevelFailedSound != SoundLoader.NoSoundID)
                 {
                     _levelFailedSound = _soundLoader.Load(_levelFailedSound, SoundType.LevelFailed);
-                    _songPreviewPlayer.CrossfadeTo(_levelFailedSound, -4f, 0f, _levelFailedSound.length, null);
+                    _songPreviewPlayer.CrossfadeTo(_levelFailedSound, AudioManager.kDefaultMusicVolume, 0f, _levelFailedSound.length, null);
                 }
 
                 if (_resultsViewController._menuDestinationRequest != null)

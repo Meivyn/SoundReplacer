@@ -13,7 +13,7 @@ namespace SoundReplacer.Installers
             Container.BindInterfacesTo<MenuButtonManager>().AsSingle();
 
             Container.BindInterfacesTo<ClickSoundPatch>().AsSingle();
-            Container.BindInterfacesTo<MenuMusicPatches>().AsSingle();
+            Container.BindInterfacesAndSelfTo<MenuMusicPatch>().AsSingle();
             Container.BindInterfacesTo<LevelClearedSoundPatch>().AsSingle();
         }
     }

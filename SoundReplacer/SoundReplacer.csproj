@@ -23,6 +23,7 @@
   </ItemDefinitionGroup>
 
   <ItemGroup>
+    <Reference Include="BeatSaber.Audio.Common" />
     <Reference Include="BeatSaber.ViewSystem" Publicize="true" />
     <Reference Include="BGLib.UnityExtension" />
     <Reference Include="BSML" />

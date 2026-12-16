@@ -1,10 +1,11 @@
 ﻿using System;
 using SiraUtil.Affinity;
 using UnityEngine;
+using Zenject;
 
 namespace SoundReplacer.Patches
 {
-    internal class MenuMusicPatches : IAffinity, IDisposable
+    internal class MenuMusicPatch : IAffinity, IInitializable, IDisposable
     {
         private readonly SongPreviewPlayer _songPreviewPlayer;
         private readonly SoundLoader _soundLoader;
@@ -14,7 +15,7 @@ namespace SoundReplacer.Patches
         private readonly AudioClip _originalLobbyMusic;
         private AudioClip? _menuMusic;
 
-        private MenuMusicPatches(SongPreviewPlayer songPreviewPlayer, GameServerLobbyFlowCoordinator lobbyFlowCoordinator, SoundLoader soundLoader, PluginConfig config)
+        private MenuMusicPatch(SongPreviewPlayer songPreviewPlayer, GameServerLobbyFlowCoordinator lobbyFlowCoordinator, SoundLoader soundLoader, PluginConfig config)
         {
             _songPreviewPlayer = songPreviewPlayer;
             _soundLoader = soundLoader;
@@ -23,16 +24,18 @@ namespace SoundReplacer.Patches
             _originalLobbyMusic = lobbyFlowCoordinator._ambienceAudioClip;
         }
 
+        public void Initialize()
+        {
+            ReplaceMenuMusic();
+        }
+
         public void Dispose()
         {
             _soundLoader.Unload(SoundType.Menu);
         }
 
-        [AffinityPatch(typeof(SongPreviewPlayer), nameof(SongPreviewPlayer.Start))]
-        [AffinityPrefix]
-        private void ReplaceMenuMusic()
+        public void ReplaceMenuMusic()
         {
-            // Replace the default menu music on start.
             _songPreviewPlayer._defaultAudioClip = _config.MenuMusic switch
             {
                 SoundLoader.NoSoundID => SoundLoader.Empty,

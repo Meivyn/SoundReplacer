@@ -1,10 +1,11 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
-using BeatSaberMarkupLanguage;
 using IPA.Utilities;
+using SoundReplacer.Patches;
 using Zenject;
 
 namespace SoundReplacer.UI
@@ -15,13 +16,15 @@ namespace SoundReplacer.UI
     {
         private SongPreviewPlayer _songPreviewPlayer = null!;
         private BasicUIAudioManager _basicUIAudioManager = null!;
+        private MenuMusicPatch _menuMusicPatch = null!;
         private PluginConfig _config = null!;
 
         [Inject]
-        private void Construct(SongPreviewPlayer songPreviewPlayer, PluginConfig config)
+        private void Construct(SongPreviewPlayer songPreviewPlayer, MenuMusicPatch menuMusicPatch, PluginConfig config)
         {
             _songPreviewPlayer = songPreviewPlayer;
             _basicUIAudioManager = BeatSaberUI.BasicUIAudioManager;
+            _menuMusicPatch = menuMusicPatch;
             _config = config;
         }
 
@@ -70,7 +73,7 @@ namespace SoundReplacer.UI
             set
             {
                 _config.MenuMusic = value;
-                _songPreviewPlayer.Start();
+                _menuMusicPatch.ReplaceMenuMusic();
                 _songPreviewPlayer.CrossfadeToDefault();
             }
         }

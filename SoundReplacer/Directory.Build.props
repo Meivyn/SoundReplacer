@@ -6,7 +6,7 @@
     <Title>SoundReplacer</Title>
     <Authors>Otiosum</Authors>
     <Version>2.0.1</Version>
-    <GameVersion>1.38.0</GameVersion>
+    <GameVersion>1.44.2</GameVersion>
     <Description>Easily replace in-game sounds.</Description>
   </PropertyGroup>
 
