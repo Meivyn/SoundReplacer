@@ -10,8 +10,6 @@ namespace SoundReplacer.Patches
         private readonly PluginConfig _config;
 
         private readonly AudioClip[] _cutSounds = new AudioClip[1];
-        private AudioClip[]? _originalLongCutSounds;
-        private AudioClip[]? _originalShortCutSounds;
 
         private CutSoundPatch(SoundLoader soundLoader, PluginConfig config)
         {
@@ -28,26 +26,17 @@ namespace SoundReplacer.Patches
         [AffinityPrefix]
         private void ReplaceCutSounds(NoteCutSoundEffectManager __instance)
         {
-            _originalShortCutSounds ??= __instance._shortCutEffectsAudioClips;
-            _originalLongCutSounds ??= __instance._longCutEffectsAudioClips;
+            if (_config.CutSound == SoundLoader.DefaultSoundID)
+            {
+                return;
+            }
 
-            if (_config.CutSound == SoundLoader.NoSoundID)
-            {
-                _cutSounds[0] = SoundLoader.Empty;
-                __instance._shortCutEffectsAudioClips = _cutSounds;
-                __instance._longCutEffectsAudioClips = _cutSounds;
-            }
-            else if (_config.CutSound == SoundLoader.DefaultSoundID)
-            {
-                __instance._shortCutEffectsAudioClips = _originalShortCutSounds;
-                __instance._longCutEffectsAudioClips = _originalLongCutSounds;
-            }
-            else
-            {
-                _cutSounds[0] = _soundLoader.Load(_cutSounds[0], SoundType.Cut);
-                __instance._shortCutEffectsAudioClips = _cutSounds;
-                __instance._longCutEffectsAudioClips = _cutSounds;
-            }
+            _cutSounds[0] = _config.CutSound == SoundLoader.NoSoundID
+                ? SoundLoader.Empty
+                : _soundLoader.Load(_cutSounds[0], SoundType.Cut);
+
+            __instance._shortCutEffectsAudioClips = _cutSounds;
+            __instance._longCutEffectsAudioClips = _cutSounds;
         }
     }
 }
