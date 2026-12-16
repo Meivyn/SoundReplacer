@@ -32,7 +32,6 @@
     <Reference Include="HMUI" />
     <Reference Include="IPA.Loader" />
     <Reference Include="Main" Publicize="true" />
-    <Reference Include="MediaLoader" />
     <Reference Include="SiraUtil" />
     <Reference Include="UnityEngine.AudioModule" />
     <Reference Include="UnityEngine.CoreModule" />

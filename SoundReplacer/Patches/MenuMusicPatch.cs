@@ -1,11 +1,10 @@
-﻿using System;
-using SiraUtil.Affinity;
+﻿using SiraUtil.Affinity;
 using UnityEngine;
 using Zenject;
 
 namespace SoundReplacer.Patches
 {
-    internal class MenuMusicPatch : IAffinity, IInitializable, IDisposable
+    internal class MenuMusicPatch : IAffinity, IInitializable
     {
         private readonly SongPreviewPlayer _songPreviewPlayer;
         private readonly SoundLoader _soundLoader;
@@ -29,18 +28,13 @@ namespace SoundReplacer.Patches
             ReplaceMenuMusic();
         }
 
-        public void Dispose()
-        {
-            _soundLoader.Unload(SoundType.Menu);
-        }
-
         public void ReplaceMenuMusic()
         {
             _songPreviewPlayer._defaultAudioClip = _config.MenuMusic switch
             {
                 SoundLoader.NoSoundID => SoundLoader.Empty,
                 SoundLoader.DefaultSoundID => _originalMenuMusic,
-                _ => _menuMusic = _soundLoader.Load(_menuMusic, SoundType.Menu)
+                _ => _menuMusic = _soundLoader.Load(_config.MenuMusic)
             };
         }
 

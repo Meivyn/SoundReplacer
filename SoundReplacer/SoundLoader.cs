@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using IPA.Utilities;
@@ -16,31 +17,33 @@ namespace SoundReplacer
         // Duration of 1 second as NoteCutSoundEffect could disable itself before the note is cut otherwise.
         public static readonly AudioClip Empty = AudioClip.Create("Empty", 44100, 1, 44100, false);
 
-        private readonly PluginConfig _config;
-        private readonly ReferenceCountingCache<string, AudioClip> _referenceCountingCache = new();
+        private readonly Dictionary<string, AudioClip> _cache = [];
 
-        private SoundLoader(PluginConfig config)
+        public void Dispose()
         {
-            _config = config;
+            foreach (var audioClip in _cache.Values)
+            {
+                Object.Destroy(audioClip);
+            }
         }
 
-        private static AudioType GetAudioTypeFromPath(string filePath)
+        public AudioClip Load(string fileName)
         {
-            var extension = Path.GetExtension(filePath);
-            if (extension.Equals(".ogg", StringComparison.OrdinalIgnoreCase))
+            if (_cache.TryGetValue(fileName, out var audioClip))
             {
-                return AudioType.OGGVORBIS;
-            }
-            if (extension.Equals(".mp3", StringComparison.OrdinalIgnoreCase))
-            {
-                return AudioType.MPEG;
-            }
-            if (extension.Equals(".wav", StringComparison.OrdinalIgnoreCase))
-            {
-                return AudioType.WAV;
+                return audioClip;
             }
 
-            return AudioType.UNKNOWN;
+            var customSound = LoadAudioClip(fileName);
+
+            if (customSound == null)
+            {
+                return Empty;
+            }
+
+            _cache.Add(fileName, customSound);
+
+            return customSound;
         }
 
         private static AudioClip? LoadAudioClip(string fileName)
@@ -69,54 +72,23 @@ namespace SoundReplacer
             return DownloadHandlerAudioClip.GetContent(request);
         }
 
-        private string GetSoundFileName(SoundType soundType)
+        private static AudioType GetAudioTypeFromPath(string filePath)
         {
-            return soundType switch
+            var extension = Path.GetExtension(filePath);
+            if (extension.Equals(".ogg", StringComparison.OrdinalIgnoreCase))
             {
-                SoundType.Cut => _config.CutSound,
-                SoundType.BadCut => _config.BadCutSound,
-                SoundType.Menu => _config.MenuMusic,
-                SoundType.Click => _config.ClickSound,
-                SoundType.LevelCleared => _config.LevelClearedSound,
-                SoundType.LevelFailed => _config.LevelFailedSound,
-                _ => throw new ArgumentOutOfRangeException(nameof(soundType))
-            };
-        }
-
-        public AudioClip Load(AudioClip? currentSound, SoundType soundType)
-        {
-            var fileName = GetSoundFileName(soundType);
-            if (_referenceCountingCache.TryGet(fileName, out var cachedSound) && cachedSound == currentSound)
+                return AudioType.OGGVORBIS;
+            }
+            if (extension.Equals(".mp3", StringComparison.OrdinalIgnoreCase))
             {
-                _referenceCountingCache.AddReference(fileName);
-                return currentSound;
+                return AudioType.MPEG;
+            }
+            if (extension.Equals(".wav", StringComparison.OrdinalIgnoreCase))
+            {
+                return AudioType.WAV;
             }
 
-            var customSound = LoadAudioClip(fileName);
-            if (customSound == null)
-            {
-                return Empty;
-            }
-
-            _referenceCountingCache.Insert(fileName, customSound);
-            return customSound;
-        }
-
-        public void Unload(SoundType soundType)
-        {
-            var fileName = GetSoundFileName(soundType);
-            if (_referenceCountingCache.TryGet(fileName, out var cachedSound) && _referenceCountingCache.RemoveReference(fileName) == 0)
-            {
-                Object.Destroy(cachedSound);
-            }
-        }
-
-        public void Dispose()
-        {
-            foreach (var audioClip in _referenceCountingCache.values)
-            {
-                Object.Destroy(audioClip);
-            }
+            return AudioType.UNKNOWN;
         }
     }
 }

@@ -1,11 +1,9 @@
-﻿using System;
-using SiraUtil.Affinity;
+﻿using SiraUtil.Affinity;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace SoundReplacer.Patches
 {
-    internal class BadCutSoundPatch : IAffinity, IDisposable
+    internal class BadCutSoundPatch : IAffinity
     {
         private readonly SoundLoader _soundLoader;
         private readonly PluginConfig _config;
@@ -16,11 +14,6 @@ namespace SoundReplacer.Patches
         {
             _soundLoader = soundLoader;
             _config = config;
-        }
-
-        public void Dispose()
-        {
-            _soundLoader.Unload(SoundType.BadCut);
         }
 
         [AffinityPatch(typeof(EffectPoolsManualInstaller), nameof(EffectPoolsManualInstaller.ManualInstallBindings))]
@@ -34,7 +27,7 @@ namespace SoundReplacer.Patches
 
             _badCutSounds[0] = _config.BadCutSound == SoundLoader.NoSoundID
                 ? SoundLoader.Empty
-                : _soundLoader.Load(_badCutSounds[0], SoundType.BadCut);
+                : _soundLoader.Load(_config.BadCutSound);
 
             __instance._noteCutSoundEffectPrefab = Object.Instantiate(__instance._noteCutSoundEffectPrefab, __instance.transform);
             __instance._noteCutSoundEffectPrefab._badCutSoundEffectAudioClips = _badCutSounds;

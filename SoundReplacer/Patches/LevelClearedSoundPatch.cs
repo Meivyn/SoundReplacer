@@ -1,10 +1,9 @@
-﻿using System;
-using SiraUtil.Affinity;
+﻿using SiraUtil.Affinity;
 using UnityEngine;
 
 namespace SoundReplacer.Patches
 {
-    internal class LevelClearedSoundPatch : IAffinity, IDisposable
+    internal class LevelClearedSoundPatch : IAffinity
     {
         private readonly ResultsViewController _resultsViewController;
         private readonly SongPreviewPlayer _songPreviewPlayer;
@@ -12,8 +11,6 @@ namespace SoundReplacer.Patches
         private readonly PluginConfig _config;
 
         private readonly AudioClip _originalLevelClearedSound;
-        private AudioClip? _levelClearedSound;
-        private AudioClip? _levelFailedSound;
 
         private LevelClearedSoundPatch(ResultsViewController resultsViewController, SongPreviewPlayer songPreviewPlayer, SoundLoader soundLoader, PluginConfig config)
         {
@@ -22,12 +19,6 @@ namespace SoundReplacer.Patches
             _soundLoader = soundLoader;
             _config = config;
             _originalLevelClearedSound = resultsViewController._levelClearedAudioClip;
-        }
-
-        public void Dispose()
-        {
-            _soundLoader.Unload(SoundType.LevelCleared);
-            _soundLoader.Unload(SoundType.LevelFailed);
         }
 
         [AffinityPatch(typeof(ResultsViewController), nameof(ResultsViewController.DidActivate))]
@@ -56,7 +47,7 @@ namespace SoundReplacer.Patches
                         _resultsViewController._levelClearedAudioClip = _config.LevelClearedSound switch
                         {
                             SoundLoader.DefaultSoundID => _originalLevelClearedSound,
-                            _ => _levelClearedSound = _soundLoader.Load(_levelClearedSound, SoundType.LevelCleared)
+                            _ => _soundLoader.Load(_config.LevelClearedSound)
                         };
                         _songPreviewPlayer.CrossfadeTo(_resultsViewController._levelClearedAudioClip, AudioManager.kDefaultMusicVolume, 0f, _resultsViewController._levelClearedAudioClip.length, null);
                     }
@@ -64,8 +55,8 @@ namespace SoundReplacer.Patches
                 else if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResults.LevelEndStateType.Failed
                     && _config.LevelFailedSound != SoundLoader.DefaultSoundID && _config.LevelFailedSound != SoundLoader.NoSoundID)
                 {
-                    _levelFailedSound = _soundLoader.Load(_levelFailedSound, SoundType.LevelFailed);
-                    _songPreviewPlayer.CrossfadeTo(_levelFailedSound, AudioManager.kDefaultMusicVolume, 0f, _levelFailedSound.length, null);
+                    var sound = _soundLoader.Load(_config.LevelFailedSound);
+                    _songPreviewPlayer.CrossfadeTo(sound, AudioManager.kDefaultMusicVolume, 0f, sound.length, null);
                 }
 
                 if (_resultsViewController._menuDestinationRequest != null)

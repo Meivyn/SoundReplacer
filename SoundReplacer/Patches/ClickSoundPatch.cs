@@ -1,10 +1,9 @@
-﻿using System;
-using SiraUtil.Affinity;
+﻿using SiraUtil.Affinity;
 using UnityEngine;
 
 namespace SoundReplacer.Patches
 {
-    internal class ClickSoundPatch : IAffinity, IDisposable
+    internal class ClickSoundPatch : IAffinity
     {
         private readonly SoundLoader _soundLoader;
         private readonly PluginConfig _config;
@@ -16,11 +15,6 @@ namespace SoundReplacer.Patches
         {
             _soundLoader = soundLoader;
             _config = config;
-        }
-
-        public void Dispose()
-        {
-            _soundLoader.Unload(SoundType.Click);
         }
 
         [AffinityPatch(typeof(BasicUIAudioManager), nameof(BasicUIAudioManager.Start))]
@@ -40,7 +34,7 @@ namespace SoundReplacer.Patches
             }
             else
             {
-                _clickSounds[0] = _soundLoader.Load(_clickSounds[0], SoundType.Click);
+                _clickSounds[0] = _soundLoader.Load(_config.ClickSound);
                 __instance._clickSounds = _clickSounds;
             }
         }
