@@ -16,6 +16,7 @@ namespace SoundReplacer.Installers
         {
             Container.BindInstance(_config).AsSingle();
             Container.BindInterfacesAndSelfTo<SoundLoader>().AsSingle();
+            Container.BindInterfacesTo<CutSoundPatch>().AsSingle();
             Container.BindInterfacesTo<BadCutSoundPatch>().AsSingle();
         }
     }
