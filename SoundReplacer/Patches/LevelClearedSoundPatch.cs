@@ -36,7 +36,7 @@ namespace SoundReplacer.Patches
             {
                 _resultsViewController.SetDataToUI();
 
-                if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResults.LevelEndStateType.Cleared
+                if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResultsBase.LevelEndStateType.Cleared
                     && _resultsViewController._newHighScore)
                 {
                     _resultsViewController._startFireworksAfterDelayCoroutine = _resultsViewController.StartCoroutine(_resultsViewController.StartFireworksAfterDelay(1.95f));
@@ -52,7 +52,7 @@ namespace SoundReplacer.Patches
                         _songPreviewPlayer.CrossfadeTo(_resultsViewController._levelClearedAudioClip, AudioManager.kDefaultMusicVolume, 0f, _resultsViewController._levelClearedAudioClip.length, null);
                     }
                 }
-                else if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResults.LevelEndStateType.Failed
+                else if (_resultsViewController._levelCompletionResults.levelEndStateType == LevelCompletionResultsBase.LevelEndStateType.Failed
                     && _config.LevelFailedSound != SoundLoader.DefaultSoundID && _config.LevelFailedSound != SoundLoader.NoSoundID)
                 {
                     var sound = _soundLoader.Load(_config.LevelFailedSound);
