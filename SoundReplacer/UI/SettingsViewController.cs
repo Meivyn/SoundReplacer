@@ -14,19 +14,15 @@ namespace SoundReplacer.UI
     internal class SettingsViewController : BSMLAutomaticViewController
     {
         private SongPreviewPlayer _songPreviewPlayer = null!;
-        private PluginConfig _config = null!;
         private BasicUIAudioManager _basicUIAudioManager = null!;
+        private PluginConfig _config = null!;
 
         [Inject]
         private void Construct(SongPreviewPlayer songPreviewPlayer, PluginConfig config)
         {
             _songPreviewPlayer = songPreviewPlayer;
-            _config = config;
-        }
-
-        private void Awake()
-        {
             _basicUIAudioManager = BeatSaberUI.BasicUIAudioManager;
+            _config = config;
         }
 
         public void RefreshSoundList()
